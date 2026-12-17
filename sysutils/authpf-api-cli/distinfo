@@ -1,5 +1,5 @@
-TIMESTAMP = 1774313090
-SHA256 (go/sysutils_authpf-api-cli/authpf-api-cli-v0.3.1/v0.3.1.mod) = b473e9adce2dce9e13fd943e2c5df55e9c08a3c8325d1b046332c7494b752dff
-SIZE (go/sysutils_authpf-api-cli/authpf-api-cli-v0.3.1/v0.3.1.mod) = 1077
-SHA256 (go/sysutils_authpf-api-cli/authpf-api-cli-v0.3.1/v0.3.1.zip) = 677fdb4d3442af052066f6839c487822be042b289675300f3b62e9760d481512
-SIZE (go/sysutils_authpf-api-cli/authpf-api-cli-v0.3.1/v0.3.1.zip) = 37363
+TIMESTAMP = 1797504435
+SHA256 (go/sysutils_authpf-api-cli/authpf-api-cli-v0.3.2/v0.3.2.mod) = 89c2a73d903abe84f23e251bd4ab63048984dbbf9f9ee04b0d4f64e891563727
+SIZE (go/sysutils_authpf-api-cli/authpf-api-cli-v0.3.2/v0.3.2.mod) = 966
+SHA256 (go/sysutils_authpf-api-cli/authpf-api-cli-v0.3.2/v0.3.2.zip) = 44d238cf9cbefacb407917e3fda43b24e78225d547e316a857b5df5d748e9040
+SIZE (go/sysutils_authpf-api-cli/authpf-api-cli-v0.3.2/v0.3.2.zip) = 101475

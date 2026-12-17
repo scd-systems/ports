@@ -1,20 +1,21 @@
 PORTNAME=	authpf-api-cli
-DISTVERSIONPREFIX= 	v
-DISTVERSION=	0.3.1
+DISTVERSIONPREFIX=	v
+DISTVERSION=	0.3.2
 CATEGORIES=	sysutils
 
 MAINTAINER=	bofh@scd-systems.net
-COMMENT=	AuthPF-API command-line tool
+COMMENT=	Command-line client for the AuthPF-API REST server
 WWW=		https://github.com/scd-systems/authpf-api-cli
 
 LICENSE=	BSD3CLAUSE
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:modules
+USES=		go:1.27+,modules
 
-GO_BUILDFLAGS=	-ldflags "-X main.Version=${DISTVERSIONPREFIX}${DISTVERSION}"
 GO_MODULE=	github.com/scd-systems/authpf-api-cli
+GO_LDFLAGS+=	-X main.Version=${DISTVERSIONPREFIX}${DISTVERSION}
 
-PLIST_FILES=	bin/${PORTNAME}\
+PLIST_FILES=	bin/${PORTNAME} \
 		share/man/man1/authpf-api-cli.1.gz
 
 post-install:
