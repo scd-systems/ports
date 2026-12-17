@@ -1,0 +1,15 @@
+Adjust the pfctl_wrapper path in the doas example to the location where
+this port installs the wrapper (/usr/local/sbin, it is a static binary).
+
+--- scripts/doas.conf.example
++++ scripts/doas.conf.example
+@@ -7,7 +7,7 @@
+ # Adjust the user/group and path according to your setup.
+ 
+ # Allow authpf user to run pfctl_wrapper without password
+-permit nopass authpf as root cmd /usr/local/bin/pfctl_wrapper
++permit nopass authpf as root cmd /usr/local/sbin/pfctl_wrapper
+ 
+ # Alternative: Allow specific group to run pfctl_wrapper
+-# permit nopass :authpf as root cmd /usr/local/bin/pfctl_wrapper
++# permit nopass :authpf as root cmd /usr/local/sbin/pfctl_wrapper

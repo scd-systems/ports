@@ -1,2 +1,7 @@
-A command-line tool for managing the authpf-api server and
-performing client operations.
+authpf-api-cli is a command-line client for authpf-api, a RESTful HTTPS
+API server that manages packet filter (pf) authentication rules on
+FreeBSD and OpenBSD systems.
+
+It performs token-based authentication against the server and lets users
+activate, refresh and inspect their authpf rules from the command line,
+including non-interactive use in scripts.
