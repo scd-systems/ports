@@ -1,6 +1,6 @@
 PORTNAME=		authpf-api
 DISTVERSIONPREFIX=	v
-DISTVERSION=		0.3.0
+DISTVERSION=		0.4.2
 CATEGORIES=		sysutils
 
 MAINTAINER=		bofh@scd-systems.net
@@ -10,20 +10,21 @@ WWW=			https://github.com/scd-systems/authpf-api
 LICENSE=		BSD3CLAUSE
 LICENSE_FILE=		${WRKSRC}/LICENSE
 
-USES=			go:modules
+USES=			go:1.27+,modules
 USE_RC_SUBR=		authpf-api
+SUB_FILES=		pkg-message
 
 GO_BUILDFLAGS=		-ldflags "-X github.com/scd-systems/authpf-api/internal/server.Version=${DISTVERSIONPREFIX}${DISTVERSION}"
 GO_MODULE=		github.com/scd-systems/authpf-api
 GO_TARGET=		./cmd
+# Upstream E2E tests create their sudo mock with #!/bin/bash, which does not
+# exist on FreeBSD; skip only those tests.
+GO_TESTFLAGS=		-skip '^TestE2E_'
 
 OPTIONS_DEFINE=		DOCS EXAMPLES PFCTL_WRAPPER
-OPTIONS_DEFAULT=    	DOCS EXAMPLES
+OPTIONS_DEFAULT=	DOCS EXAMPLES
 OPTIONS_SUB=		yes
 PFCTL_WRAPPER_DESC=	Build and install pfctl wrapper utility
-
-PLIST_SUB_PFCTL_WRAPPER_ON=	PFCTL_WRAPPER=" "
-PLIST_SUB_PFCTL_WRAPPER_OFF=	PFCTL_WRAPPER="@comment "
 
 do-install:
 	${MKDIR} ${STAGEDIR}${PREFIX}/sbin
@@ -32,12 +33,12 @@ do-install:
 
 do-build-PFCTL_WRAPPER-on:
 	cd ${WRKSRC}/scripts && \
-	${SETENV} ${MAKE_ENV} go build -o ${WRKDIR}/bin/pfctl-wrapper .
+	${SETENV} ${MAKE_ENV} ${GO_CMD} build -o ${WRKDIR}/bin/pfctl_wrapper .
 
 post-install-PFCTL_WRAPPER-on:
 	${MKDIR} ${STAGEDIR}${EXAMPLESDIR}
 	${MKDIR} ${STAGEDIR}${DOCSDIR}
-	${INSTALL_PROGRAM} ${WRKDIR}/bin/pfctl-wrapper ${STAGEDIR}${PREFIX}/sbin/pfctl-wrapper
+	${INSTALL_PROGRAM} ${WRKDIR}/bin/pfctl_wrapper ${STAGEDIR}${PREFIX}/sbin/pfctl_wrapper
 	${INSTALL_DATA} ${WRKSRC}/scripts/doas.conf.example ${STAGEDIR}${EXAMPLESDIR}/doas.conf.example
 	${INSTALL_DATA} ${WRKSRC}/scripts/README.md ${STAGEDIR}${DOCSDIR}/README_pfctl_wrapper.md
 

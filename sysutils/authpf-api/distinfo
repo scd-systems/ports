@@ -1,5 +1,5 @@
-TIMESTAMP = 1774302565
-SHA256 (go/sysutils_authpf-api/authpf-api-v0.3.0/v0.3.0.mod) = 08293daef681fc713167ef72e48b04e40e4f6b68c63fdb5028c2c40dd169251d
-SIZE (go/sysutils_authpf-api/authpf-api-v0.3.0/v0.3.0.mod) = 792
-SHA256 (go/sysutils_authpf-api/authpf-api-v0.3.0/v0.3.0.zip) = fbc95be9684bc552306f3b7041f303da81122b7fde3c8dd7eff330e14683e85f
-SIZE (go/sysutils_authpf-api/authpf-api-v0.3.0/v0.3.0.zip) = 91300
+TIMESTAMP = 1797497316
+SHA256 (go/sysutils_authpf-api/authpf-api-v0.4.2/v0.4.2.mod) = 6dbad76a72489710b3f79ba5823c3b1681f42f9c0f4f1863b686e3c5f76525ed
+SIZE (go/sysutils_authpf-api/authpf-api-v0.4.2/v0.4.2.mod) = 646
+SHA256 (go/sysutils_authpf-api/authpf-api-v0.4.2/v0.4.2.zip) = 46252518deb2a2415390ee5496c807c287b8904fee8ba0c2969d8f6d933f19ad
+SIZE (go/sysutils_authpf-api/authpf-api-v0.4.2/v0.4.2.zip) = 183877

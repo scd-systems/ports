@@ -6,8 +6,12 @@ PW=/usr/sbin/pw
 
 case $2 in
 POST-DEINSTALL)
-	${PW} group del ${GROUP}
-	${PW} user del ${USER}
+	if ${PW} user show ${USER} > /dev/null 2>&1; then
+		${PW} user del ${USER} > /dev/null
+	fi
+	if ${PW} group show ${GROUP} > /dev/null 2>&1; then
+		${PW} group del ${GROUP} > /dev/null
+	fi
 	exit 0
 	;;
 esac

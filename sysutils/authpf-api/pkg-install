@@ -8,10 +8,14 @@ CHOWN=/usr/sbin/chown
 
 case $2 in
 POST-INSTALL)
-	${PW} group add ${USER}
-	${PW} user add ${USER} -s /sbin/nologin -g ${GROUP} -d /nonexistent
-    ${CHMOD} 0640 /usr/local/etc/authpf-api.conf.sample
-    ${CHOWN} 0:${GROUP} /usr/local/etc/authpf-api.conf.sample
-    exit 0
+	if ! ${PW} group show ${GROUP} > /dev/null 2>&1; then
+		${PW} group add ${GROUP}
+	fi
+	if ! ${PW} user show ${USER} > /dev/null 2>&1; then
+		${PW} user add ${USER} -g ${GROUP} -d /nonexistent -s /usr/sbin/nologin -c "authpf-api daemon"
+	fi
+	${CHMOD} 0640 /usr/local/etc/authpf-api.conf.sample
+	${CHOWN} root:${GROUP} /usr/local/etc/authpf-api.conf.sample
+	exit 0
 	;;
 esac
